@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 정보</title>
+  <link rel="stylesheet" href="mypage1.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">내 정보</h1>
+
+    <div class="form-group">
+      <label>학과</label>
+      <div class="static-field" id="department"></div>
+      
+    </div>
+
+    <div class="form-group">
+      <label>전공</label>
+      <div class="static-field" id="major"></div>
+    </div>
+
+    <div class="form-group">
+      <label>이름</label>
+      <div class="static-field" id="name"></div>
+    </div>
+
+    <div class="form-group">
+      <label>입학년도</label>
+      <div class="static-field" id="year"></div>
+    </div>
+
+    <div class="form-group">
+      <label>학번</label>
+      <div class="static-field" id="student-id"></div>
+    </div>
+
+    <div class="form-group">
+      <label>평균학점</label>
+      <div class="static-field" id="gpa"></div>
+    </div>
+
+    <div class="form-group">
+      <label>졸업요건 진행률</label>
+      <div class="static-field" id="progress"></div>
+    </div>
+
+    <button id="edit-btn">수정하기</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const res = await fetch("/api/user-info", { credentials: "include" });
+        const data = await res.json();
+
+        document.getElementById("name").textContent = data.name;
+        document.getElementById("year").textContent = data.year;
+        document.getElementById("student-id").textContent = data.studentId;
+        document.getElementById("department").textContent = data.department;
+        document.getElementById("major").textContent = data.major;
+        document.getElementById("gpa").textContent = data.gpa;
+        document.getElementById("progress").textContent = data.progress;
+      } catch (err) {
+        console.error("정보 불러오기 실패:", err);
+        alert("서버에서 내 정보를 불러오는 데 실패했습니다.");
+      }
+
+      document.getElementById("edit-btn").addEventListener("click", () => {
+        window.location.href = "mypage_2.html";
+      });
+    });
+  </script>
+</body>
+</html>

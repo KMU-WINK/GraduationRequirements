@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>정보 수정</title>
+  <link rel="stylesheet" href="mypage2.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">정보 수정</h1>
+
+    <div class="form-group">
+        <label for="password">현재 비밀번호</label>
+        <input type="password" id="password" placeholder="현재 비밀번호를 입력하세요" />
+    </div>
+
+    <div class="form-group">
+        <label for="department">학과</label>
+        <select id="department">
+            <option value="">학과 선택</option>
+            <option value="소프트웨어융합대학">소프트웨어융합대학</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+      <label for="major">전공</label>
+      <select id="department">
+            <option value="">전공 선택</option>
+            <option value="소프트웨어">소프트웨어</option>
+            <option value="인공지능">인공지능</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+      <label for="name">이름</label>
+      <input type="text" id="name" placeholder="이름을 입력하세요" value="" />
+    </div>
+
+    <div class="form-group">
+      <label for="year">입학년도</label>
+      <input type="text" id="year" placeholder="입학년도" value="" />
+    </div>
+
+    <div class="form-group">
+      <label for="student-id">학번</label>
+      <input type="text" id="student-id" placeholder="학번" value="" />
+    </div>
+
+    <button id="submit-btn">저장</button>
+  </div>
+
+  <script src="mypage2.js"></script>
+</body>
+</html>
